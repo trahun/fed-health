@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 770" width="1240" height="770" font-family="Public Sans, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">FedHealth Console architecture</title><desc id="d">Layered, feature-based frontend architecture: app layer, seven independent feature modules, data-access layer with dependency injection, and a shared kernel.</desc>
+<defs><marker id="a-2446c8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2446c8"/></marker><marker id="a-7a4cc2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4cc2"/></marker><marker id="a-5b6b79" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b79"/></marker></defs>
+<rect x="0" y="0" width="1240" height="770" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.2"/>
+<text x="20" y="28" font-size="17" font-weight="700" fill="#16232e" text-anchor="start"><tspan x="20" dy="0">FedHealth Console: layered, feature-based frontend architecture</tspan></text>
+<rect x="20" y="44" width="1200" height="104" rx="8" fill="#f4f7fa" stroke="#c9d4de" stroke-width="1.2"/>
+<text x="34" y="62" font-size="12" font-weight="700" fill="#2446c8" text-anchor="start"><tspan x="34" dy="0">App layer, composition root (src/app)</tspan></text>
+<rect x="34" y="74" width="222" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="145.0" y="97.0" font-size="11" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="145.0" dy="0">Routes + guards</tspan><tspan x="145.0" dy="14">lazy pages, RequireAuth,</tspan><tspan x="145.0" dy="14">RequireRole</tspan></text>
+<rect x="272" y="74" width="222" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="383.0" y="97.0" font-size="11" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="383.0" dy="0">AppShell</tspan><tspan x="383.0" dy="14">role-based navigation,</tspan><tspan x="383.0" dy="14">notification bell</tspan></text>
+<rect x="510" y="74" width="222" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="621.0" y="97.0" font-size="11" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="621.0" dy="0">Store</tspan><tspan x="621.0" dy="14">combineReducers + thunk</tspan><tspan x="621.0" dy="14">extra = AppServices (DI)</tspan></text>
+<rect x="748" y="74" width="222" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="859.0" y="97.0" font-size="11" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="859.0" dy="0">Listener middleware</tspan><tspan x="859.0" dy="14">cross-feature events,</tspan><tspan x="859.0" dy="14">persistence, side effects</tspan></text>
+<rect x="986" y="74" width="222" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="1097.0" y="97.0" font-size="11" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="1097.0" dy="0">Persistence</tspan><tspan x="1097.0" dy="14">session (sessionStorage),</tspan><tspan x="1097.0" dy="14">settings (localStorage)</tspan></text>
+<rect x="20" y="156" width="1200" height="362" rx="8" fill="#f4f7fa" stroke="#c9d4de" stroke-width="1.2"/>
+<text x="34" y="178" font-size="12" font-weight="700" fill="#2446c8" text-anchor="start"><tspan x="34" dy="0">Feature modules, independent vertical slices (src/features/*)</tspan></text>
+<text x="840" y="178" font-size="11" font-weight="500" fill="#7a4cc2" text-anchor="end"><tspan x="840" dy="0">Cross-feature events are Redux actions, routed by app/listeners.ts</tspan></text>
+<line x1="34" y1="190" x2="1206" y2="190" stroke="#7a4cc2" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="859" y1="148" x2="859" y2="190" stroke="#7a4cc2" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="34" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="34" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="34" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="113.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="113.0" dy="0">auth</tspan></text>
+<text x="113.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="113.0" dy="0">sign-in, profile, guards</tspan></text>
+<rect x="44" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="113.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="113.0" dy="0">Containers</tspan><tspan x="113.0" dy="14">(wire hooks to UI)</tspan><tspan x="113.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="44" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="113.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="113.0" dy="0">Model</tspan><tspan x="113.0" dy="14">slice + thunks + selectors,</tspan><tspan x="113.0" dy="14">use-case hooks</tspan></text>
+<rect x="44" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="113.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="113.0" dy="0">API contract</tspan><tspan x="113.0" dy="14">interface + service type</tspan><tspan x="113.0" dy="14">(data access)</tspan></text>
+<line x1="113.0" y1="322" x2="113.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="113.0" y1="406" x2="113.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="113.0" y1="190" x2="113.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="203" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="203" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="203" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="282.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="282.0" dy="0">dashboard</tspan></text>
+<text x="282.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="282.0" dy="0">KPIs, charts, federation map</tspan></text>
+<rect x="213" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="282.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="282.0" dy="0">Containers</tspan><tspan x="282.0" dy="14">(wire hooks to UI)</tspan><tspan x="282.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="213" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="282.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="282.0" dy="0">Model</tspan><tspan x="282.0" dy="14">slice + thunks + selectors,</tspan><tspan x="282.0" dy="14">use-case hooks</tspan></text>
+<rect x="213" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="282.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="282.0" dy="0">API contract</tspan><tspan x="282.0" dy="14">interface + service type</tspan><tspan x="282.0" dy="14">(data access)</tspan></text>
+<line x1="282.0" y1="322" x2="282.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="282.0" y1="406" x2="282.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="282.0" y1="190" x2="282.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="372" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="372" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="372" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="451.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="451.0" dy="0">experiments</tspan></text>
+<text x="451.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="451.0" dy="0">create, start, live rounds</tspan></text>
+<rect x="382" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="451.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="451.0" dy="0">Containers</tspan><tspan x="451.0" dy="14">(wire hooks to UI)</tspan><tspan x="451.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="382" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="451.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="451.0" dy="0">Model</tspan><tspan x="451.0" dy="14">slice + thunks + selectors,</tspan><tspan x="451.0" dy="14">use-case hooks</tspan></text>
+<rect x="382" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="451.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="451.0" dy="0">API contract</tspan><tspan x="451.0" dy="14">interface + service type</tspan><tspan x="451.0" dy="14">(data access)</tspan></text>
+<line x1="451.0" y1="322" x2="451.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="451.0" y1="406" x2="451.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="451.0" y1="190" x2="451.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="541" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="541" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="541" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="620.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="620.0" dy="0">nodes</tspan></text>
+<text x="620.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="620.0" dy="0">hospitals, optimistic toggle</tspan></text>
+<rect x="551" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="620.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="620.0" dy="0">Containers</tspan><tspan x="620.0" dy="14">(wire hooks to UI)</tspan><tspan x="620.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="551" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="620.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="620.0" dy="0">Model</tspan><tspan x="620.0" dy="14">slice + thunks + selectors,</tspan><tspan x="620.0" dy="14">use-case hooks</tspan></text>
+<rect x="551" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="620.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="620.0" dy="0">API contract</tspan><tspan x="620.0" dy="14">interface + service type</tspan><tspan x="620.0" dy="14">(data access)</tspan></text>
+<line x1="620.0" y1="322" x2="620.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="620.0" y1="406" x2="620.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="620.0" y1="190" x2="620.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="710" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="710" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="710" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="789.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="789.0" dy="0">prediction</tspan></text>
+<text x="789.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="789.0" dy="0">patient risk estimate</tspan></text>
+<rect x="720" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="789.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="789.0" dy="0">Containers</tspan><tspan x="789.0" dy="14">(wire hooks to UI)</tspan><tspan x="789.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="720" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="789.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="789.0" dy="0">Model</tspan><tspan x="789.0" dy="14">slice + thunks + selectors,</tspan><tspan x="789.0" dy="14">use-case hooks</tspan></text>
+<rect x="720" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="789.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="789.0" dy="0">API contract</tspan><tspan x="789.0" dy="14">interface + service type</tspan><tspan x="789.0" dy="14">(data access)</tspan></text>
+<line x1="789.0" y1="322" x2="789.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="789.0" y1="406" x2="789.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="789.0" y1="190" x2="789.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="879" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="879" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="879" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="958.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="958.0" dy="0">notifications</tspan></text>
+<text x="958.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="958.0" dy="0">feed + unread badge</tspan></text>
+<rect x="889" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="958.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="958.0" dy="0">Containers</tspan><tspan x="958.0" dy="14">(wire hooks to UI)</tspan><tspan x="958.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="889" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="958.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="958.0" dy="0">Model</tspan><tspan x="958.0" dy="14">slice + thunks + selectors,</tspan><tspan x="958.0" dy="14">use-case hooks</tspan></text>
+<rect x="889" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="958.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="958.0" dy="0">API contract</tspan><tspan x="958.0" dy="14">interface + service type</tspan><tspan x="958.0" dy="14">(data access)</tspan></text>
+<line x1="958.0" y1="322" x2="958.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="958.0" y1="406" x2="958.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="958.0" y1="190" x2="958.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<rect x="1048" y="208" width="158" height="296" rx="8" fill="#ffffff" stroke="#c9d4de" stroke-width="1.2"/>
+<rect x="1048" y="208" width="158" height="36" rx="8" fill="#2446c8"/><rect x="1048" y="230" width="158" height="14" fill="#2446c8"/>
+<text x="1127.0" y="224" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="1127.0" dy="0">settings</tspan></text>
+<text x="1127.0" y="238" font-size="9.5" font-weight="400" fill="#dfe6ff" text-anchor="middle"><tspan x="1127.0" dy="0">theme, preferences</tspan></text>
+<rect x="1058" y="256" width="138" height="66" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="1127.0" y="279.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="1127.0" dy="0">Containers</tspan><tspan x="1127.0" dy="14">(wire hooks to UI)</tspan><tspan x="1127.0" dy="14">Presenters (props only)</tspan></text>
+<rect x="1058" y="340" width="138" height="66" rx="7" fill="#e5eaff" stroke="#2446c8" stroke-width="1.2"/>
+<text x="1127.0" y="363.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="1127.0" dy="0">Model</tspan><tspan x="1127.0" dy="14">slice + thunks + selectors,</tspan><tspan x="1127.0" dy="14">use-case hooks</tspan></text>
+<rect x="1058" y="424" width="138" height="66" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="1127.0" y="447.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="1127.0" dy="0">API contract</tspan><tspan x="1127.0" dy="14">interface + service type</tspan><tspan x="1127.0" dy="14">(data access)</tspan></text>
+<line x1="1127.0" y1="322" x2="1127.0" y2="340" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="1127.0" y1="406" x2="1127.0" y2="424" stroke="#2446c8" stroke-width="1.5" marker-end="url(#a-2446c8)"/>
+<line x1="1127.0" y1="190" x2="1127.0" y2="208" stroke="#7a4cc2" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a-7a4cc2)"/>
+<line x1="113.0" y1="504" x2="113.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="282.0" y1="504" x2="282.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="451.0" y1="504" x2="451.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="620.0" y1="504" x2="620.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="789.0" y1="504" x2="789.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="958.0" y1="504" x2="958.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="1127.0" y1="504" x2="1127.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="113.0" y1="532" x2="1127.0" y2="532" stroke="#5b6b79" stroke-width="1.2"/>
+<line x1="620" y1="532" x2="620" y2="552" stroke="#5b6b79" stroke-width="1.5" marker-end="url(#a-5b6b79)"/>
+<rect x="20" y="552" width="1200" height="112" rx="8" fill="#f4f7fa" stroke="#c9d4de" stroke-width="1.2"/>
+<text x="34" y="570" font-size="12" font-weight="700" fill="#2446c8" text-anchor="start"><tspan x="34" dy="0">Data access with dependency injection</tspan></text>
+<rect x="34" y="582" width="380" height="68" rx="7" fill="#fdf0d2" stroke="#b97800" stroke-width="1.2"/>
+<text x="224.0" y="606.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="224.0" dy="0">AppServices</tspan><tspan x="224.0" dy="14">union of all feature API contracts, injected through</tspan><tspan x="224.0" dy="14">thunk extra argument (features declare only what they need)</tspan></text>
+<rect x="450" y="582" width="380" height="68" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="640.0" y="606.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="640.0" dy="0">Mock backend (src/mocks)</tspan><tspan x="640.0" dy="14">in-memory DB, latency + random outages,</tspan><tspan x="640.0" dy="14">synthetic federated-learning curve simulator</tspan></text>
+<rect x="866" y="582" width="340" height="68" rx="7" fill="#ffffff" stroke="#5b6b79" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1036.0" y="606.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="1036.0" dy="0">Real backend (future work)</tspan><tspan x="1036.0" dy="14">REST API / federated-learning coordinator,</tspan><tspan x="1036.0" dy="14">same AppServices contract</tspan></text>
+<line x1="414" y1="616" x2="450" y2="616" stroke="#5b6b79" stroke-width="1.5" marker-end="url(#a-5b6b79)"/>
+<line x1="830" y1="616" x2="866" y2="616" stroke="#5b6b79" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a-5b6b79)"/>
+<rect x="20" y="680" width="1200" height="74" rx="8" fill="#f4f7fa" stroke="#c9d4de" stroke-width="1.2"/>
+<text x="34" y="698" font-size="12" font-weight="700" fill="#2446c8" text-anchor="start"><tspan x="34" dy="0">Shared kernel (src/shared), imported by every layer, never imports features</tspan></text>
+<rect x="34" y="708" width="282" height="34" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="175.0" y="729.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="175.0" dy="0">UI: primitives, AsyncBoundary, MetricLineChart</tspan></text>
+<rect x="332" y="708" width="282" height="34" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="473.0" y="729.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="473.0" dy="0">Hooks: useAppDispatch, usePolling</tspan></text>
+<rect x="630" y="708" width="282" height="34" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="771.0" y="729.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="771.0" dy="0">Lib: createApiThunkFactory, RequestState, fedavg</tspan></text>
+<rect x="928" y="708" width="282" height="34" rx="7" fill="#ffffff" stroke="#9fb0c0" stroke-width="1.2"/>
+<text x="1069.0" y="729.0" font-size="10.5" font-weight="400" fill="#16232e" text-anchor="middle"><tspan x="1069.0" dy="0">Domain types: diseases, algorithms</tspan></text>
+</svg>
